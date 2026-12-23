@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de saída veículos</title>
+
+  <!-- Manifesto e tema PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e3a8a">
+
+  <!-- Ícone opcional -->
+  <img src="Screenshot_1.png" alt="Big Supermercados">
+
+  <script>
+    // Registrar o service worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js')
+          .then(() => console.log('✅ Service Worker registrado.'))
+          .catch(err => console.error('❌ Erro ao registrar:', err));
+      });
+    }
+
+    // Redirecionar para o sistema principal após carregamento
+    window.addEventListener('DOMContentLoaded', () => {
+      window.location.href = 'planilhakm.html';
+    });
+  </script>
+</head>
+<body>
+  <h3>Carregando sistema...</h3>
+</body>
+</html>

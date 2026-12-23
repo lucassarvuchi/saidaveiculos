@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Saída</title>
+  <style>
+    :root {
+      --primary: #c8102e;
+      --primary-dark: #a30d25;
+      --secondary: #173b67;
+      --highlight: #f4c542;
+      --bg: #f3f5f8;
+      --text: #202938;
+      --muted: #697586;
+      --card: #ffffff;
+      --border: #e3e8ef;
+      --danger: #b42318;
+      --shadow: 0 12px 32px rgba(25, 42, 70, .07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 38px 22px 56px;
+      color: var(--text);
+      background: linear-gradient(180deg, #eaf0f7 0, var(--bg) 260px);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: relative;
+      text-align: left;
+      margin: 0 0 26px;
+      padding: 24px 30px 24px 190px;
+      min-height: 122px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--secondary);
+      color: #fff;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      right: -70px;
+      top: -120px;
+      border: 32px solid rgba(255, 255, 255, .07);
+      border-radius: 50%;
+    }
+
+    header img {
+      position: absolute;
+      left: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 136px;
+      max-height: 78px;
+      object-fit: contain;
+      padding: 8px;
+      background: #fff;
+      border-radius: 10px;
+    }
+
+    header h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 7px;
+      color: #fff;
+      font-size: clamp(21px, 3vw, 28px);
+      font-weight: 750;
+      letter-spacing: -.5px;
+    }
+
+    header .small-muted {
+      position: relative;
+      z-index: 1;
+      color: #d9e4f2;
+      font-size: 14px;
+    }
+
+    .small-muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .card {
+      margin-bottom: 22px;
+      padding: 26px;
+      background: var(--card);
+      border: 1px solid rgba(224, 230, 238, .9);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    form .row {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 17px;
+      margin: 0 0 18px;
+    }
+
+    form .row>div {
+      flex: 1 1 210px;
+      min-width: 0;
+    }
+
+    label {
+      display: block;
+      margin: 0 0 8px;
+      color: #445166;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .035em;
+      text-transform: uppercase;
+    }
+
+    input,
+    select {
+      display: block;
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 13px;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid #d7dee8;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .18s, box-shadow .18s, background .18s;
+    }
+
+    input::placeholder {
+      color: #9aa5b4;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #4775a8;
+      box-shadow: 0 0 0 3px rgba(71, 117, 168, .13);
+    }
+
+    button {
+      min-height: 43px;
+      padding: 11px 18px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .18s, transform .18s, box-shadow .18s;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button[type="submit"],
+    button#saveBtn,
+    button#buscarBtn {
+      color: #fff;
+      background: var(--primary);
+      box-shadow: 0 4px 10px rgba(200, 16, 46, .16);
+    }
+
+    button[type="submit"]:hover,
+    button#saveBtn:hover,
+    button#buscarBtn:hover {
+      background: var(--primary-dark);
+    }
+
+    button.ghost {
+      color: var(--secondary);
+      background: #f2f5f9;
+      border-color: #dce3ec;
+    }
+
+    button.ghost:hover {
+      background: #e8eef6;
+    }
+
+    button.warn {
+      color: #fff;
+      background: var(--danger);
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .search-row {
+      display: flex;
+      flex: 1;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .search-row input {
+      flex: 1;
+    }
+
+    .action-btns {
+      display: flex;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: #fff;
+    }
+
+    th,
+    td {
+      padding: 14px 13px;
+      text-align: left;
+      border-bottom: 1px solid #edf0f4;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    th {
+      color: #536176;
+      background: #f5f7fa;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .045em;
+      text-transform: uppercase;
+    }
+
+    th:first-child {
+      border-radius: 10px 0 0 0;
+    }
+
+    th:last-child {
+      border-radius: 0 10px 0 0;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background: #fafbfd;
+    }
+
+    .actions-cell {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mini {
+      min-height: 30px;
+      padding: 6px 10px;
+      color: var(--secondary);
+      background: #eef3f8;
+      border: 1px solid #dce5ef;
+      border-radius: 7px;
+      font-size: 12px;
+    }
+
+    .btn-mini:hover {
+      background: #e1eaf4;
+    }
+
+    .btn-mini.danger {
+      color: var(--danger);
+      background: #fff1f0;
+      border-color: #ffd8d5;
+    }
+
+    #buscarBtn {
+      margin-top: 14px;
+      min-width: 160px;
+    }
+
+    #totalCount {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 24px;
+      margin-left: 4px;
+      padding: 0 7px;
+      color: var(--secondary);
+      background: #edf2f8;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+
+    .pending-box {
+      margin: 0 0 22px;
+      padding: 16px 20px;
+      background: #fff8e1;
+      border: 1px solid #f0c75e;
+      border-left: 5px solid #c8102e;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .pending-box h2 {
+      margin: 0 0 12px;
+      color: #7a271a;
+      font-size: 17px;
+    }
+
+    .pending-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid #f1dfae;
+    }
+
+    .pending-item:first-of-type {
+      border-top: 0;
+    }
+
+    .pending-item button {
+      color: #fff;
+      background: var(--primary);
+    }
+
+    #pendingMessage {
+      margin: 8px 0 0;
+      color: #7a271a;
+      font-size: 13px;
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 16px 12px 32px;
+      }
+
+      header {
+        min-height: 104px;
+        padding: 20px 18px 20px 118px;
+        border-radius: 13px;
+      }
+
+      header img {
+        left: 14px;
+        width: 90px;
+        max-height: 62px;
+      }
+
+      header h1 {
+        font-size: 19px;
+      }
+
+      header .small-muted {
+        font-size: 12px;
+      }
+
+      .card {
+        padding: 18px 15px;
+        border-radius: 13px;
+      }
+
+      form .row {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      form .row>div {
+        flex: 1 1 auto;
+        width: 100%;
+      }
+
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-row {
+        width: 100%;
+      }
+
+      .action-btns button {
+        width: 100%;
+      }
+
+      #buscarBtn {
+        width: 100%;
+      }
+
+      .actions-cell {
+        min-width: 90px;
+      }
+    }
+
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <img src="Screenshot_1.png" alt="Big Supermercados">
+      <h1>Registro de Saída de Veículos</h1>
+      <div class="small-muted">Cadastre quilometragem, data/hora, veículo e responsável.</div>
+    </header>
+    <section id="pendingBox" class="pending-box" hidden aria-live="polite">
+      <h2>⚠️ Veículos aguardando retorno</h2>
+      <div id="pendingList"></div>
+      <p id="pendingMessage" hidden></p>
+    </section>
+
+    <section class="card" aria-label="Formulário de registro">
+      <form id="entryForm">
+        <div class="row">
+          <div>
+            <label for="carName">Nome do carro</label>
+            <select id="carName" required>
+              <option value="" selected disabled>Selecione o carro</option>
+              <option>Uno Branco</option>
+              <option>Uno Vermelho</option>
+            </select>
+          </div>
+          <div>
+            <label for="plate">Placa</label>
+            <input id="plate" type="text" placeholder="Ex.: ABC1D23" required />
+          </div>
+          <div>
+            <label for="person">Nome do Motorista</label>
+            <select id="person" required>
+              <option value="" selected disabled>Selecione o motorista</option>
+              <option>Alessandro</option>
+              <option>Bruno</option>
+              <option>Cleiton</option>
+              <option>Edgar</option>
+              <option>Lucas</option>
+              <option value="outro">Outro (digite o nome)</option>
+            </select>
+
+            <!-- Campo oculto que só aparece se "Outro" for selecionado -->
+            <input id="otherPerson" type="text" placeholder="Digite o nome do motorista"
+              style="display:none; margin-top:8px" />
+          </div>
+
+          <div>
+            <label for="setor">Setor do motorista</label>
+            <select id="setor" required>
+              <option>TI</option>
+              <option>Manutenção</option>
+            </select>
+          </div>
+        </div>
+
+
+        <div class="row">
+          <div>
+            <label for="dateTime">Data e hora</label>
+            <input id="dateTime" type="datetime-local" required />
+          </div>
+          <div>
+            <label for="km">Quilometragem (km) Saída</label>
+            <input id="km" type="number" min="0" step="0.1" placeholder="Ex.: 123456" required />
+          </div>
+          <div>
+            <label for="kmRetorno">Quilometragem (km) Retorno</label>
+            <input id="kmRetorno" type="number" min="0" step="0.1" placeholder="Preencher no retorno do veículo" />
+          </div>
+          <div>
+            <label for="notes">Observações (para onde vai)</label>
+            <input id="notes" type="text" placeholder="Ex.: Loja 01" />
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="saveBtn" type="submit">Adicionar</button>
+          <button id="updateBtn" type="button" class="ghost" style="display:none">Salvar alteração</button>
+          <button id="cancelEdit" type="button" class="ghost" style="display:none">Cancelar</button>
+        </div>
+      </form>
+
+      <div class="actions">
+        <div class="search-row">
+          <input id="searchInput" placeholder="Buscar por carro, placa ou pessoa..." />
+          <button id="clearSearch" class="ghost">Limpar</button>
+        </div>
+        <div class="action-btns">
+          <button id="busca_nome" class="ghost">Buscar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div>
+        <label for="busca">Buscar por data</label>
+        <input id="busca" type="date" placeholder="Ex.: Buscar por data" />
+      </div>
+      <button id="buscarBtn" type="submit">Buscar Saídas</button>
+      <div class="table-wrap">
+        <table id="entriesTable" aria-label="Tabela de registros">
+          <thead>
+            <tr>
+              <th>Data/Hora</th>
+              <th>Carro</th>
+              <th>Placa</th>
+              <th>Motorista</th>
+              <th>Quilometragem Saída</th>
+              <th>Quilometragem Retorno</th>
+              <th>Data/Hora Retorno</th>
+              <th>Observações</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- preenchido por JS -->
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:10px" class="small-muted">
+        Total de registros: <span id="totalCount">0</span>
+      </div>
+    </section>
+  </div>
+  <script>
+    document.getElementById("entryForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const data = {
+        carName: document.getElementById("carName").value,
+        plate: document.getElementById("plate").value,
+        person: document.getElementById("person").value === "outro"
+          ? document.getElementById("otherPerson").value
+          : document.getElementById("person").value,
+        dateTime: document.getElementById("dateTime").value,
+        setor: document.getElementById("setor").value,
+        km: document.getElementById("km").value,
+        kmRetorno: document.getElementById("kmRetorno").value,
+        notes: document.getElementById("notes").value
+      };
+      const placa = normalizarPlaca(data.plate);
+      const pendente = saidasPendentes.find(
+        item => normalizarPlaca(item.placa_veiculo) === placa
+      );
+
+      if (pendente) {
+        alert(
+          `O veículo ${pendente.nome_veiculo} (${pendente.placa_veiculo}) ` +
+          'ainda não retornou ou o retorno não foi registrado. ' +
+          'Registre o retorno antes de adicionar outra saída.'
+        );
+        return;
+      }
+
+      try {
+        const resposta = await fetch("salvar_saida.php", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(data)
+        });
+
+        const resultado = await resposta.json();
+        alert(resultado.mensagem);
+
+        if (resultado.status === "sucesso") {
+          document.getElementById("entryForm").reset();
+          carregarPendencias();
+        }
+
+      } catch (erro) {
+        alert("Erro ao enviar: " + erro.message);
+      }
+    });
+  </script>
+
+  <script>
+    // 🔍 Buscar viagens ao clicar no botão
+    document.getElementById("buscarBtn").addEventListener("click", async function () {
+      const dataBusca = document.getElementById("busca").value;
+
+      try {
+        const resposta = await fetch(
+          "buscar_viagens.php" + (dataBusca ? "?data=" + encodeURIComponent(dataBusca) : "")
+        );
+        const resultado = await resposta.json();
+
+        if (resultado.status === "sucesso") {
+          preencherTabela(resultado.dados);
+          document.getElementById("totalCount").textContent = resultado.total;
+        } else {
+          alert(resultado.mensagem);
+        }
+      } catch (erro) {
+        alert("Erro ao buscar viagens: " + erro.message);
+      }
+    });
+
+    function formatarDataBR(dataISO) {
+      if (!dataISO) return "";
+      const data = new Date(dataISO);
+      // toLocaleDateString já faz o formato dd/mm/yyyy
+      return data.toLocaleDateString("pt-BR", {timeZone: "UTC"});
+    }
+
+    // 🧾 Função para preencher a tabela
+    function preencherTabela(dados) {
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+
+      if (dados.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='9'>Nenhuma viagem encontrada.</td></tr>";
+        return;
+      }
+
+      dados.forEach((viagem) => {
+        const linha = document.createElement("tr");
+        linha.innerHTML = `
+      <td>${viagem.data_formatada}</td>
+      <td>${viagem.nome_veiculo}</td>
+      <td>${viagem.placa_veiculo}</td>
+      <td>${viagem.nome_motorista} (${viagem.setor_motorista})</td>
+      <td>${viagem.kilometragem_saida ?? "-"}</td>
+      <td>${viagem.kilometragem_volta ?? "-"}</td>
+      <td>${viagem.data_hora_retorno_formatada || "-"}</td>
+      <td>${viagem.descricao || ""}</td>
+      <td class="actions-cell">
+        <button id:btnedit class="btn-mini" onclick="editarViagem(${viagem.id_viajem})">✏️ Editar</button>
+        <!--<button class="btn-mini danger" onclick="excluirViagem(${viagem.id_viajem})">🗑️</button>-->
+      </td>
+    `;
+        tbody.appendChild(linha);
+      });
+    }
+
+
+    // (Opcional) função para excluir viagem futuramente
+    async function excluirViagem(id) {
+      if (!confirm("Deseja realmente excluir esta viagem?")) return;
+
+      try {
+        const resposta = await fetch("excluir_viagem.php", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({id})
+        });
+
+        const resultado = await resposta.json();
+        alert(resultado.mensagem);
+        document.getElementById("buscarBtn").click(); // atualiza tabela
+      } catch (erro) {
+        alert("Erro ao excluir: " + erro.message);
+      }
+    }
+
+    async function editarViagem(id) {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "smooth"
+      });
+
+      try {
+        const resposta = await fetch("buscar_viagem_unica.php?id=" + id);
+        const resultado = await resposta.json();
+
+        if (resultado.status === "sucesso") {
+          const v = resultado.dados;
+
+          // Preenche os campos do formulário
+          document.getElementById("carName").value = v.nome_veiculo;
+          document.getElementById("plate").value = v.placa_veiculo;
+          document.getElementById("person").value = v.nome_motorista;
+          document.getElementById("setor").value = v.setor_motorista;
+          document.getElementById("dateTime").value = v.data_viagem.replace(" ", "T");
+          document.getElementById("km").value = v.kilometragem_saida ?? "";
+          document.getElementById("kmRetorno").value = v.kilometragem_volta ?? "";
+          document.getElementById("notes").value = v.descricao || "";
+
+          // Guarda o ID atual para o update
+          document.getElementById("entryForm").dataset.editId = id;
+
+          // Alterna botões
+          document.getElementById("saveBtn").style.display = "none";
+          document.getElementById("updateBtn").style.display = "inline-block";
+          document.getElementById("cancelEdit").style.display = "inline-block";
+        } else {
+          alert("Viagem não encontrada.");
+        }
+      } catch (erro) {
+        alert("Erro ao carregar viagem: " + erro.message);
+      }
+    }
+
+    document.getElementById("updateBtn").addEventListener("click", async function () {
+      const id = document.getElementById("entryForm").dataset.editId;
+
+      if (!id) {
+        alert("Nenhuma viagem selecionada para edição.");
+        return;
+      }
+
+      const data = {
+        id_viajem: id,
+        carName: document.getElementById("carName").value,
+        plate: document.getElementById("plate").value,
+        person: document.getElementById("person").value,
+        setor: document.getElementById("setor").value,
+        dateTime: document.getElementById("dateTime").value,
+        km: document.getElementById("km").value,
+        kmRetorno: document.getElementById("kmRetorno").value,
+        notes: document.getElementById("notes").value
+      };
+
+      try {
+        const resposta = await fetch("atualizar_viagem.php", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(data)
+        });
+
+        const resultado = await resposta.json();
+        alert(resultado.mensagem);
+
+        if (resultado.status === "sucesso") {
+          document.getElementById("entryForm").reset();
+          document.getElementById("saveBtn").style.display = "inline-block";
+          document.getElementById("updateBtn").style.display = "none";
+          document.getElementById("cancelEdit").style.display = "none";
+          document.getElementById("buscarBtn").click(); // atualiza a tabela
+        }
+      } catch (erro) {
+        alert("Erro ao atualizar: " + erro.message);
+      }
+    });
+
+
+
+  </script>
+
+  <script>
+    // 🔍 Buscar por carro, placa ou pessoa
+    document.getElementById("busca_nome").addEventListener("click", async function () {
+      const termo = document.getElementById("searchInput").value.trim();
+
+      if (termo === "") {
+        alert("Digite um nome, carro ou placa para buscar.");
+        return;
+      }
+
+      try {
+        const resposta = await fetch("buscar_viagens.php?q=" + encodeURIComponent(termo));
+        const resultado = await resposta.json();
+
+        if (resultado.status === "sucesso") {
+          preencherTabela(resultado.dados);
+          document.getElementById("totalCount").textContent = resultado.total;
+        } else {
+          alert(resultado.mensagem);
+        }
+      } catch (erro) {
+        alert("Erro ao buscar viagens: " + erro.message);
+      }
+    });
+
+    // 🧹 Limpar busca e campos
+    document.getElementById("clearSearch").addEventListener("click", function () {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("busca").value = "";
+      document.getElementById("tableBody").innerHTML = "";
+      document.getElementById("totalCount").textContent = "0";
+    });
+
+  </script>
+
+  <script>
+    // Preenche automaticamente a placa conforme o carro selecionado
+    const carName = document.getElementById("carName");
+    const plateInput = document.getElementById("plate");
+
+    carName.addEventListener("change", function () {
+      const valor = carName.value;
+
+      if (valor === "Uno Branco") {
+        plateInput.value = "EKR-7471"; // altere conforme sua placa real
+      } else if (valor === "Uno Vermelho") {
+        plateInput.value = "EDL-8467";
+      } else {
+        plateInput.value = ""; // limpa se for outro
+      }
+    });
+  </script>
+
+  <script>
+    // Mostrar/ocultar campo de motorista "Outro"
+    const selectPerson = document.getElementById("person");
+    const otherPersonInput = document.getElementById("otherPerson");
+
+    selectPerson.addEventListener("change", function () {
+      if (this.value === "outro") {
+        otherPersonInput.style.display = "block";
+        otherPersonInput.required = true;
+      } else {
+        otherPersonInput.style.display = "none";
+        otherPersonInput.required = false;
+        otherPersonInput.value = "";
+      }
+    });
+  </script>
+
+  <script>
+    //script para mostrar as saídas pendentes
+    let saidasPendentes = [];
+
+    function normalizarPlaca(valor) {
+      return (valor || '').trim().toUpperCase();
+    }
+
+    function atualizarBloqueioVisual() {
+      const placaAtual = normalizarPlaca(document.getElementById('plate').value);
+      const pendente = saidasPendentes.find(
+        item => normalizarPlaca(item.placa_veiculo) === placaAtual
+      );
+      const botao = document.getElementById('saveBtn');
+
+
+      botao.title = pendente
+        ? 'Este veículo precisa ter o retorno registrado antes de uma nova saída.'
+        : '';
+    }
+
+    async function carregarPendencias() {
+      const box = document.getElementById('pendingBox');
+      const lista = document.getElementById('pendingList');
+      const mensagem = document.getElementById('pendingMessage');
+
+      try {
+        const resposta = await fetch('listar_pendencias.php');
+        const resultado = await resposta.json();
+
+        if (resultado.status !== 'sucesso') {
+          throw new Error(resultado.mensagem || 'Falha ao consultar pendências.');
+        }
+
+        saidasPendentes = resultado.dados || [];
+        lista.replaceChildren();
+        mensagem.hidden = true;
+
+        if (saidasPendentes.length === 0) {
+          box.hidden = true;
+        } else {
+          box.hidden = false;
+
+          saidasPendentes.forEach(item => {
+            const linha = document.createElement('div');
+            linha.className = 'pending-item';
+
+            const texto = document.createElement('span');
+            const data = (item.data_viagem || '').replace('T', ' ').slice(0, 16);
+            texto.textContent =
+              `${item.nome_veiculo} — ${item.placa_veiculo} | ` +
+              `Motorista: ${item.nome_motorista} | Saída: ${data} | ` +
+              `KM saída: ${item.kilometragem_saida}`;
+
+            const botao = document.createElement('button');
+            botao.type = 'button';
+            botao.className = 'btn-mini';
+            botao.textContent = 'Registrar retorno';
+            botao.addEventListener('click', () => preencherRetorno(item));
+
+            linha.append(texto, botao);
+            lista.appendChild(linha);
+          });
+        }
+
+        atualizarBloqueioVisual();
+      } catch (erro) {
+        box.hidden = false;
+        mensagem.hidden = false;
+        mensagem.textContent = 'Não foi possível carregar as pendências. Atualize a página ou tente novamente.';
+        console.error(erro);
+      }
+    }
+    function dataHoraLocalAtual() {
+      const agora = new Date();
+      const pad = valor => String(valor).padStart(2, '0');
+
+      return `${agora.getFullYear()}-${pad(agora.getMonth() + 1)}-${pad(agora.getDate())} ` +
+        `${pad(agora.getHours())}:${pad(agora.getMinutes())}:${pad(agora.getSeconds())}`;
+    }
+
+    async function preencherRetorno(item) {
+      const respostaKm = prompt(
+        `Informe a quilometragem de retorno do veículo ${item.placa_veiculo}:`
+      );
+
+      if (respostaKm === null) return;
+
+      const kmRetorno = respostaKm.trim().replace(',', '.');
+      if (kmRetorno === '' || !Number.isFinite(Number(kmRetorno))) {
+        alert('Digite uma quilometragem válida.');
+        return;
+      }
+
+      try {
+        const resposta = await fetch('registrar_retorno.php', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            id_viajem: item.id_viajem,
+            kmRetorno: kmRetorno,
+            dataHoraRetorno: dataHoraLocalAtual()
+          })
+        });
+
+        const resultado = await resposta.json();
+        alert(resultado.mensagem);
+
+        if (resultado.status === 'sucesso') {
+          await carregarPendencias();
+          document.getElementById('buscarBtn').click();
+        }
+      } catch (erro) {
+        alert('Erro ao registrar retorno: ' + erro.message);
+      }
+    }
+
+    document.getElementById('plate').addEventListener('input', atualizarBloqueioVisual);
+    document.getElementById('carName').addEventListener('change', atualizarBloqueioVisual);
+
+    carregarPendencias();
+    setInterval(carregarPendencias, 30000);
+  </script>
+
+
+
+</body>
+
+</html>
